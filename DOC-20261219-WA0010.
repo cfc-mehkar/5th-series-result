@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Result Portal - Chhatrapati Foundation Classes, Mehkar</title>
+
+<!-- Social Sharing Meta Tags -->
+<meta property="og:title" content="Class 10 Result Portal - Chhatrapati Foundation Classes, Mehkar">
+<meta property="og:description" content="Enter your Roll Number (1, 2, 3, or 4) to view and print your Class 10 marksheet.">
+<meta property="og:type" content="website">
+
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f172a 100%);
+    min-height: 100vh;
+    color: #1e293b;
+  }
+
+  .wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 14px 44px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0f2544 0%, #1b365d 60%, #1d4ed8 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px 24px;
+    border-bottom: 5px solid #f59e0b;
+  }
+
+  .tagline-top {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #fde68a;
+    margin-bottom: 6px;
+  }
+
+  .institute-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+
+  .institute-address {
+    font-size: 13px;
+    color: #dbeafe;
+    margin: 0 0 16px;
+  }
+
+  .portal-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    padding: 7px 22px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+  }
+
+  .search-box {
+    padding: 24px 24px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+  }
+
+  .search-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f2544;
+    margin-bottom: 10px;
+  }
+
+  .search-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .search-row input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    color: #0f172a;
+  }
+
+  .search-row input:focus {
+    border-color: #1d4ed8;
+  }
+
+  .btn-search {
+    background: linear-gradient(90deg, #1b365d, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-search:hover {
+    background: linear-gradient(90deg, #d97706, #ea580c);
+  }
+
+  .quick-rolls {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #475569;
+  }
+
+  .roll-chip {
+    background: #e2e8f0;
+    color: #0f2544;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .roll-chip:hover {
+    background: #fef3c7;
+    border-color: #f59e0b;
+  }
+
+  .error-msg {
+    display: none;
+    max-width: 440px;
+    margin: 12px auto 0;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .result-area {
+    display: none;
+    padding: 24px 26px 28px;
+  }
+
+  .student-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #1b365d;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+
+  .meta-item .m-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+  }
+
+  .meta-item .m-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f2544;
+    margin-top: 2px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  thead th {
+    background: #1b365d;
+    color: #ffffff;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 3px solid #f59e0b;
+    text-align: left;
+  }
+
+  thead th.center, tbody td.center {
+    text-align: center;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  tfoot td {
+    background: #fff7ed;
+    font-weight: 800;
+    color: #0f2544;
+    padding: 13px 14px;
+    border-top: 2px solid #f59e0b;
+    font-size: 15.5px;
+  }
+
+  .pass-pill {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #6ee7b7;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .sum-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #1d4ed8;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .sum-card.gold { border-top-color: #f59e0b; }
+  .sum-card.green { border-top-color: #16a34a; }
+
+  .sum-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+  }
+
+  .sum-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f2544;
+    margin-top: 3px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .btn {
+    border: none;
+    padding: 11px 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #ffffff;
+  }
+
+  .btn-print { background: linear-gradient(90deg, #0f2544, #1b365d); }
+  .btn-wa { background: linear-gradient(90deg, #16a34a, #15803d); }
+
+  .footer {
+    background: #0f2544;
+    color: #fde68a;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .institute-name { font-size: 20px; }
+    .search-row { flex-direction: column; }
+    .student-meta, .summary-grid { grid-template-columns: 1fr; }
+    .result-area { padding: 18px 14px 24px; }
+    .btn { width: 100%; }
+  }
+
+  @media print {
+    body { background: #ffffff; }
+    .wrapper { padding: 0; max-width: 100%; }
+    .card { box-shadow: none; border: 1px solid #cbd5e1; border-radius: 0; }
+    .search-box, .actions { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="card">
+    <div class="header">
+      <div class="tagline-top">&#9733; Online Result Portal &#9733;</div>
+      <h1 class="institute-name">Chhatrapati Foundation Classes, Mehkar</h1>
+      <p class="institute-address">Dr. Khurd Complex, Shivaji Nagar, Near Dr. Phiske Hospital, Mehkar</p>
+      <div class="portal-badge">Class 10 &bull; Student Result</div>
+    </div>
+
+    <div class="search-box">
+      <label for="rollInput">Enter Student Roll Number to View Result</label>
+      <div class="search-row">
+        <input type="text" id="rollInput" placeholder="e.g. 1, 2, 3, or 4" autocomplete="off" onkeypress="if(event.key==='Enter') searchResult()">
+        <button class="btn-search" onclick="searchResult()">View Result</button>
+      </div>
+      <div class="quick-rolls">
+        <span>Quick Check:</span>
+        <button type="button" class="roll-chip" onclick="quickFill('1')">Roll 1 - Rakesh Chaudhary</button>
+        <button type="button" class="roll-chip" onclick="quickFill('2')">Roll 2 - Ajinkya Deshmukh</button>
+        <button type="button" class="roll-chip" onclick="quickFill('3')">Roll 3 - Anuj Pandhare</button>
+        <button type="button" class="roll-chip" onclick="quickFill('4')">Roll 4 - Jivan Nikas</button>
+      </div>
+      <div id="errorMsg" class="error-msg">Roll number not found. Try Roll 1, 2, 3, or 4.</div>
+    </div>
+
+    <div id="resultArea" class="result-area">
+      <div class="student-meta">
+        <div class="meta-item">
+          <div class="m-label">Student Name</div>
+          <div class="m-val" id="resName">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="m-label">Roll Number</div>
+          <div class="m-val" id="resRoll">-</div>
+        </div>
+        <div class="meta-item">
+          <div class="m-label">Class</div>
+          <div class="m-val" id="resClass">-</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width: 60px;">Sr.</th>
+              <th>Subject</th>
+              <th class="center" style="width: 110px;">Marks Obtained</th>
+              <th class="center" style="width: 100px;">Max Marks</th>
+              <th class="center" style="width: 90px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="marksBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="text-align: right;">Total Marks</td>
+              <td class="center" id="resTotalObt">-</td>
+              <td class="center" id="resTotalMax">-</td>
+              <td class="center"><span class="pass-pill" id="resStatus">PASS</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="summary-grid">
+        <div class="sum-card gold">
+          <div class="sum-label">Percentage</div>
+          <div class="sum-val" id="resPercent">-</div>
+        </div>
+        <div class="sum-card">
+          <div class="sum-label">Grade</div>
+          <div class="sum-val" id="resGrade">-</div>
+        </div>
+        <div class="sum-card green">
+          <div class="sum-label">Final Result</div>
+          <div class="sum-val" id="resFinal">-</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-print" onclick="window.print()">&#128424; Print / Save Marksheet PDF</button>
+        <button class="btn btn-wa" onclick="shareResultWhatsApp()">Share Result on WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      &#9733; Congratulations &amp; Best Wishes! &bull; Chhatrapati Foundation Classes, Mehkar &#9733;
+    </div>
+  </div>
+</div>
+
+<script>
+  const STUDENTS = {
+    "1": {
+      name: "Rakesh Chaudhary",
+      rollNo: "1",
+      className: "Class 10",
+      subjects: [
+        { name: "English (Eng)", obtained: 69, max: 80 },
+        { name: "Maths 1 (Math-1)", obtained: 36, max: 40 },
+        { name: "Maths 2 (Math-2)", obtained: 40, max: 40 },
+        { name: "Science 1 (Sci-1)", obtained: 30, max: 40 }
+      ]
+    },
+    "2": {
+      name: "Ajinkya Deshmukh",
+      rollNo: "2",
+      className: "Class 10",
+      subjects: [
+        { name: "English (Eng)", obtained: 66, max: 80 },
+        { name: "Maths 1 (Math-1)", obtained: 30, max: 40 },
+        { name: "Maths 2 (Math-2)", obtained: 31, max: 40 },
+        { name: "Science 1 (Sci-1)", obtained: 32, max: 40 }
+      ]
+    },
+    "3": {
+      name: "Anuj Pandhare",
+      rollNo: "3",
+      className: "Class 10",
+      subjects: [
+        { name: "English (Eng)", obtained: 74, max: 80 },
+        { name: "Maths 1 (Math-1)", obtained: 37, max: 40 },
+        { name: "Maths 2 (Math-2)", obtained: 40, max: 40 },
+        { name: "Science 1 (Sci-1)", obtained: 40, max: 40 }
+      ]
+    },
+    "4": {
+      name: "Jivan Nikas",
+      rollNo: "4",
+      className: "Class 10",
+      subjects: [
+        { name: "English (Eng)", obtained: 52, max: 80 },
+        { name: "Maths 1 (Math-1)", obtained: 40, max: 40 },
+        { name: "Maths 2 (Math-2)", obtained: 40, max: 40 },
+        { name: "Science 1 (Sci-1)", obtained: 37, max: 40 }
+      ]
+    }
+  };
+
+  let currentStudentText = "";
+
+  function getGrade(pct) {
+    if (pct >= 90) return "A+ (Outstanding)";
+    if (pct >= 75) return "A (Distinction)";
+    if (pct >= 60) return "B (First Class)";
+    if (pct >= 45) return "C (Second Class)";
+    if (pct >= 35) return "D (Pass)";
+    return "F";
+  }
+
+  function quickFill(roll) {
+    document.getElementById("rollInput").value = roll;
+    searchResult();
+  }
+
+  function searchResult() {
+    const roll = document.getElementById("rollInput").value.trim();
+    const err = document.getElementById("errorMsg");
+    const area = document.getElementById("resultArea");
+
+    if (!roll || !STUDENTS[roll]) {
+      area.style.display = "none";
+      err.style.display = "block";
+      return;
+    }
+
+    err.style.display = "none";
+    const s = STUDENTS[roll];
+
+    document.getElementById("resName").textContent = s.name;
+    document.getElementById("resRoll").textContent = s.rollNo;
+    document.getElementById("resClass").textContent = s.className;
+
+    const tbody = document.getElementById("marksBody");
+    tbody.innerHTML = "";
+    let totalObt = 0;
+    let totalMax = 0;
+    let allPassed = true;
+    let waLines = [];
+
+    s.subjects.forEach((sub, idx) => {
+      totalObt += sub.obtained;
+      totalMax += sub.max;
+      const passed = (sub.obtained / sub.max) >= 0.35;
+      if (!passed) allPassed = false;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="center">${idx + 1}</td>
+        <td><strong>${sub.name}</strong></td>
+        <td class="center"><strong>${sub.obtained}</strong></td>
+        <td class="center">${sub.max}</td>
+        <td class="center"><span class="pass-pill">${passed ? "PASS" : "FAIL"}</span></td>
+      `;
+      tbody.appendChild(tr);
+      waLines.push(`${idx + 1}. ${sub.name}: ${sub.obtained}/${sub.max}`);
+    });
+
+    const pct = totalMax > 0 ? ((totalObt / totalMax) * 100) : 0;
+    const finalStatus = allPassed ? "PASS" : "FAIL";
+    const grade = getGrade(pct);
+
+    document.getElementById("resTotalObt").textContent = totalObt;
+    document.getElementById("resTotalMax").textContent = totalMax;
+    document.getElementById("resStatus").textContent = finalStatus;
+    document.getElementById("resPercent").textContent = pct.toFixed(2) + "%";
+    document.getElementById("resGrade").textContent = grade;
+    document.getElementById("resFinal").textContent = finalStatus;
+
+    currentStudentText =
+      "*CHHATRAPATI FOUNDATION CLASSES, MEHKAR*\n" +
+      "*Class 10 Result*\n" +
+      "------------------------\n" +
+      "Name: " + s.name + "\n" +
+      "Roll No: " + s.rollNo + "\n" +
+      "------------------------\n" +
+      waLines.join("\n") + "\n" +
+      "------------------------\n" +
+      "Total: " + totalObt + " / " + totalMax + "\n" +
+      "Percentage: " + pct.toFixed(2) + "%\n" +
+      "Grade: " + grade + "\n" +
+      "Result: " + finalStatus;
+
+    area.style.display = "block";
+  }
+
+  function shareResultWhatsApp() {
+    if (!currentStudentText) return;
+    window.open("https://wa.me/?text=" + encodeURIComponent(currentStudentText), "_blank");
+  }
+
+  // Support direct roll number links like ?roll=1, ?roll=2, ?roll=3, or ?roll=4
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const rollParam = params.get("roll");
+    if (rollParam) {
+      document.getElementById("rollInput").value = rollParam;
+      searchResult();
+    }
+  });
+</script>
+
+</body>
+</html>
